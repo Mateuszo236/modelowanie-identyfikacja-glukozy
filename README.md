@@ -1,6 +1,8 @@
-# Wyniki identyfikacji modelu glukoza–insulina
+Załącznik elektroniczny do pracy inżynierskiej „Modelowanie i identyfikacja dynamiki stężenia glukozy we krwi”.
 
-Załącznik elektroniczny do pracy inżynierskiej „Modelowanie i identyfikacja dynamiki stężenia glukozy we krwi” (Mateusz Osełkowski, Politechnika Gdańska, 2026).
+Autor: Mateusz Osełkowski  
+Promotor: dr inż. Rafał Łangowski  
+Politechnika Gdańska, 2026
 
 *Strona:* https://mateuszo236.github.io/modelowanie-identyfikacja-glukozy/
 
