@@ -2,7 +2,7 @@
 
 Załącznik elektroniczny do pracy inżynierskiej „Modelowanie i identyfikacja dynamiki stężenia glukozy we krwi” (Mateusz Osełkowski, Politechnika Gdańska, 2026).
 
-**Strona:** https://LOGIN.github.io/NAZWA-REPOZYTORIUM/
+*Strona:** https://mateuszo236.github.io/modelowanie-identyfikacja-glukozy/
 
 Strona zawiera wszystkie próby identyfikacji wykonane w pracy. Można na niej znaleźć każdą próbę opisaną w tekście, porównać przebiegi kilku prób na jednym wykresie i sprawdzić ich parametry.
 
