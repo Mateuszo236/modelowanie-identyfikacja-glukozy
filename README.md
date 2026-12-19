@@ -10,7 +10,13 @@ Politechnika Gdańska, 2026
 
 Strona zawiera wszystkie próby identyfikacji wykonane w pracy. Można na niej znaleźć każdą próbę opisaną w tekście, porównać przebiegi kilku prób na jednym wykresie i sprawdzić ich parametry.
 
-Stronę można też otworzyć bez internetu: wystarczy pobrać plik `index.html` i otworzyć go w przeglądarce.
+## Jak zbudowana jest strona
+
+Strona ma trzy zakładki::
+
+- **Wyniki optymalizacji** – zestawienie wszystkich prób wraz z możliwością wyboru okresu badań, filtrowanie i sortowanie oraz mozliwosc wyboru konkretnych prób do porownania przebiegu/paraemtrow
+
+Zostala zrobiona z mysla o mozliwosci przegladania roznych wariantow proonwywania ich ze soba oraz ich parametrow. rowniez hpertaatrmotw i ustawien danego testu. 
 
 ## Pierwsze kroki
 
@@ -22,7 +28,7 @@ Zaznaczone próby są widoczne na dole strony i zostają wybrane przy przechodze
 
 ## Wyniki optymalizacji
 
-Tabela wszystkich prób wybranego wariantu. Kolumna **ID** to błąd na okresie identyfikacji, a **WAL** na okresie walidacji.
+Od tej zakładki zaczyna się pracę ze stroną. Zawiera tabelę wszystkich prób wybranego wariantu, podobną do tabel wyników w pracy, ale z wyszukiwaniem, filtrowaniem i sortowaniem. Kolumna **ID** (identyfikacja) to błąd na okresie identyfikacji, a **WAL** (walidacja) na okresie walidacji.
 
 ### Wyszukiwanie, filtrowanie i sortowanie
 
@@ -35,6 +41,8 @@ Tabela wszystkich prób wybranego wariantu. Kolumna **ID** to błąd na okresie 
 
 ### Wybór prób do porównania
 
+Dwie kolejne zakładki pokazują tylko zaznaczone próby, dlatego najpierw trzeba je wybrać w tabeli.
+
 - Pole wyboru na początku wiersza zaznacza pojedynczą próbę.
 - Pole wyboru w nagłówku tabeli zaznacza wszystkie próby na bieżącej stronie.
 - **Zaznacz wyniki filtra** zaznacza wszystkie próby, które zostały po filtrowaniu.
@@ -44,7 +52,7 @@ Wybrane próby trafiają do zakładek **Porównanie przebiegów** i **Porównani
 
 ## Porównanie przebiegów
 
-Pokazuje przebiegi glikemii zaznaczonych prób razem z pomiarami CGM.
+Ta zakładka służy do oceny dopasowania modelu na wykresie. Pokazuje przebiegi glikemii zaznaczonych prób razem z pomiarami CGM, podobnie jak wykresy w pracy, ale pozwala powiększać wykres i porównać kilka prób naraz.
 
 - **Okres pomiarowy:** przełącza między okresem identyfikacji i walidacji.
 - **Zakres czasu:** cały okres albo wycinek 48, 24, 12 lub 6 godzin.
@@ -58,7 +66,7 @@ Wartości MSE i RMSE pod wykresem dotyczą zawsze całego ocenianego okresu, nie
 
 ## Porównanie parametrów
 
-Zestawia dziewięć parametrów zaznaczonych prób.
+Ta zakładka pozwala sprawdzić, czy różne próby znalazły podobne wartości parametrów modelu. Zestawia dziewięć identyfikowanych parametrów zaznaczonych prób.
 
 - **Wartości fizyczne:** parametry w jednostkach użytych w pracy.
 - **Skala 0–1:** parametry przeliczone na położenie między dolną (0) a górną (1) granicą identyfikacji. Ułatwia to porównanie parametrów o bardzo różnych rzędach wielkości.
@@ -67,4 +75,4 @@ Wykres rozkładu pokazuje, w którym miejscu zakresu znalazły się parametry ka
 
 ## Pobieranie danych
 
-Każda zakładka ma przycisk „Pobierz … (CSV)”. Z tabeli wyników pobierane są próby widoczne po zastosowaniu filtrów, a z pozostałych zakładek przebiegi i parametry zaznaczonych prób.
+Dane z każdej zakładki można zapisać do pliku CSV, który otwiera się w Excelu lub innym programie do analizy danych. Służy do tego przycisk „Pobierz … (CSV)”. Z tabeli wyników pobierane są próby widoczne po zastosowaniu filtrów, a z pozostałych zakładek przebiegi i parametry zaznaczonych prób.
