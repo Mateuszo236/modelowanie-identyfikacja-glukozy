@@ -13,7 +13,7 @@
 <header class="hero"><div class="wrap"><div><h1>Wyniki identyfikacji modelu glukoza–insulina</h1><p>Próby optymalizacji, parametry modelu i przebiegi symulacyjne</p></div><div class="dataset"><div><strong>636</strong> prób optymalizacji</div><div><strong>3</strong> warianty badań</div><div><strong>9</strong> parametrów</div></div></div></header>
 <div class="subnav"><div class="wrap navwrap">
 <nav class="tabs" role="tablist" aria-label="Widok">
-<button id="tab-results" role="tab" aria-controls="results" aria-selected="true" data-tab="results">Wyniki optymalizacji</button>
+<button id="tab-results" role="tab" aria-controls="results" aria-selected="true" data-tab="results">Zestawienie wszystkich testów</button>
 <button id="tab-curves" role="tab" aria-controls="curves" aria-selected="false" data-tab="curves">Porównanie przebiegów</button>
 <button id="tab-params" role="tab" aria-controls="params" aria-selected="false" data-tab="params">Porównanie parametrów</button>
 </nav>
@@ -64,7 +64,7 @@
 <div class="card" id="curveMetricsCard">
 <div class="pad section-title"><h2>Wyniki wybranych modeli</h2><div class="row compact"><button id="showAllCurves">Pokaż wszystkie</button><button id="hideAllCurves">Ukryj modele</button><button id="exportCurves">Pobierz przebiegi (CSV)</button></div></div>
 <div class="tablewrap chart-table"><table aria-label="Porównanie błędów"><thead id="curveHead"></thead><tbody id="curveBody"></tbody></table></div>
-<div class="pad small">MSE [(mg/dl)²] i RMSE [mg/dl] są obliczane dla całego okresu oceny — niezależnie od powiększenia wykresu. Braki CGM nie są uwzględniane w obliczeniu błędów.</div>
+<div class="pad small">MSE [(mg/dl)²] i RMSE [mg/dl] są obliczane dla całego okresu oceny — niezależnie od powiększenia wykresu. Błędy obliczane są z dostępnych pomiarów CGM.</div>
 </div>
 </div>
 </section>
@@ -72,7 +72,7 @@
 <div id="paramsEmpty" class="card empty"><h2>Wybierz próby do porównania</h2><p>Zaznacz modele w tabeli wyników, aby porównać dziewięć parametrów.</p><button class="primary" data-tab="results">Wybierz próby</button></div>
 <div id="paramsContent" hidden>
 <div class="card">
-<div class="pad section-title"><h2>Parametry wybranych modeli</h2><div class="row"><div class="segments" id="scale"><button data-scale="physical" aria-pressed="true">Wartości fizyczne</button><button data-scale="q" aria-pressed="false">Skala 0–1</button></div><button id="exportParams">Pobierz parametry (CSV)</button></div></div>
+<div class="pad section-title"><h2>Parametry wybranych modeli</h2><div class="row"><div class="segments" id="scale"><button data-scale="physical" aria-pressed="true">Wartości fizjologiczne</button><button data-scale="q" aria-pressed="false">Skala 0–1</button></div><button id="exportParams">Pobierz parametry (CSV)</button></div></div>
 <div class="tablewrap"><table class="param-table" aria-label="Dziewięć parametrów wybranych modeli"><thead id="paramHead"></thead><tbody id="paramBody"></tbody></table></div>
 <div class="pad small" id="paramNote"></div>
 </div>
@@ -191,6 +191,8 @@ function updateSelection(){
  $('selectionCount').textContent=n?('Wybrano '+n+' '+(n===1?'próbę':n>=2&&n<=4?'próby':'prób')):'Nie wybrano prób';
  $('selectionNote').textContent=n?'Wariant '+state.variant+' · '+pairs[state.variant].join('–'):'Zaznacz próby w tabeli, aby je porównać.';
  for(const id of ['clearSelection','goParams','goCurves'])$(id).disabled=!n;
+ for(const id of ['tab-curves','tab-params']){$(id).disabled=!n;$(id).title=n?'':'Najpierw zaznacz próby w zestawieniu testów.';}
+ if(!n&&state.tab!=='results'){showTab('results');return;}
  if(state.tab==='results')renderResults();
  else if(state.tab==='params')renderParams();
  else renderCurves();
@@ -257,7 +259,7 @@ function showDetail(id){
  state.activeDetail=id;$('detailTitle').textContent=r.id+' · '+r.config;
  $('detailSubtitle').textContent=r.method+' · Wariant '+r.variant+' ('+r.pair.replace('→','–')+')';
  const metrics=[['MSE ID',r.mse],['RMSE ID',Math.sqrt(r.mse)],['MSE WAL',r.wal**2],['RMSE WAL',r.wal]];
- $('detailBody').innerHTML='<div class="metrics">'+metrics.map(([k,v])=>'<div class="metric"><span>'+k+'</span><b title="'+text(v)+'">'+number(v,5)+'</b></div>').join('')+'</div><div class="modalgrid"><div><h3>Próba optymalizacji</h3>'+kv([['Nazwa próby',r.job],['Seria badań',r.series],['Metoda',r.method],['Konfiguracja',r.config],['Seed',r.seed],['Liczba ocen funkcji celu',number(r.evals)],['Czas obliczeń [s]',number(r.time,3)],['Warunek zakończenia',r.stop||'Brak informacji w zapisie']])+'<h3>Wartości parametrów modelu</h3>'+kv(D.parameters.map((p,i)=>[p+(i>=3?' ['+units(i)+']':''),String(r.theta[i])]))+'</div><div><h3>Hiperparametry metody</h3>'+kv(r.hyper.map(h=>[h[0],h[1]]))+'<p class="small">Ustawienia zapisane dla tej próby. Niewystępujące pola nie są uzupełniane wartościami domyślnymi.</p></div></div>';
+ $('detailBody').innerHTML='<div class="metrics">'+metrics.map(([k,v])=>'<div class="metric"><span>'+k+'</span><b title="'+text(v)+'">'+number(v,5)+'</b></div>').join('')+'</div><div class="modalgrid"><div><h3>Próba optymalizacji</h3>'+kv([['Nazwa próby',r.job],['Seria badań',r.series],['Metoda',r.method],['Konfiguracja',r.config],['Seed',r.seed],['Liczba ocen funkcji celu',number(r.evals)],['Czas obliczeń [s]',number(r.time,3)],['Warunek zakończenia',r.stop||'Brak informacji w zapisie']])+'<h3>Wartości parametrów modelu</h3><p class="small" style="margin:-4px 0 6px"><i>Wartości fizjologiczne parametrów θ.</i></p>'+kv(D.parameters.map((p,i)=>[p+(i>=3?' ['+units(i)+']':''),String(r.theta[i])]))+'</div><div><h3>Hiperparametry metody</h3>'+kv(r.hyper.map(h=>[h[0],h[1]]))+'</div></div>';
  syncDetail();$('detailDialog').showModal();
 }
 function syncDetail(){const id=state.activeDetail;$('detailToggle').textContent=selected().has(id)?'Usuń z porównania':'Dodaj do porównania';}
